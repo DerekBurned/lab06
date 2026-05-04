@@ -1,0 +1,35 @@
+/* App */
+"app_title" = "Pogoda";
+"forecast_title_format" = "Prognoza — %@";
+
+/* Search */
+"search_placeholder" = "Wpisz nazwę miasta...";
+"empty_state" = "Wyszukaj miasto, aby zobaczyć prognozę na 7 dni";
+
+/* Validation */
+"validation_empty_search" = "Proszę wpisać nazwę miasta";
+"validation_too_short" = "Nazwa miasta musi mieć co najmniej 2 znaki";
+
+/* Cell */
+"cell_temp_format" = "↓ %.1f°C  ↑ %.1f°C";
+"cell_pressure_format" = "%d hPa";
+
+/* Detail */
+"detail_temp_min" = "Temperatura min.";
+"detail_temp_max" = "Temperatura maks.";
+"detail_feels_like" = "Temperatura odczuwalna";
+"detail_humidity" = "Wilgotność";
+"detail_pressure" = "Ciśnienie";
+"detail_wind_speed" = "Prędkość wiatru";
+"detail_wind_direction" = "Kierunek wiatru";
+"detail_sunrise" = "Wschód słońca";
+"detail_sunset" = "Zachód słońca";
+
+/* Errors */
+"error_title" = "Błąd";
+"error_invalid_city" = "Nieprawidłowa nazwa miasta";
+"error_no_internet" = "Brak połączenia z internetem. Sprawdź ustawienia sieci.";
+"error_invalid_response" = "Otrzymano nieprawidłową odpowiedź z serwera";
+"error_decoding" = "Nie udało się odczytać danych pogodowych";
+"error_empty_query" = ""
+"ok" = "OK";

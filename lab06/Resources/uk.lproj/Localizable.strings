@@ -1,0 +1,34 @@
+/* App */
+"app_title" = "Погода";
+"forecast_title_format" = "Прогноз — %@";
+
+/* Search */
+"search_placeholder" = "Введіть назву міста...";
+"empty_state" = "Знайдіть місто, щоб побачити прогноз на 7 днів";
+
+/* Validation */
+"validation_empty_search" = "Будь ласка, введіть назву міста";
+"validation_too_short" = "Назва міста має містити щонайменше 2 символи";
+
+/* Cell */
+"cell_temp_format" = "↓ %.1f°C  ↑ %.1f°C";
+"cell_pressure_format" = "%d hPa";
+
+/* Detail */
+"detail_temp_min" = "Мін. температура";
+"detail_temp_max" = "Макс. температура";
+"detail_feels_like" = "Відчувається як";
+"detail_humidity" = "Вологість";
+"detail_pressure" = "Тиск";
+"detail_wind_speed" = "Швидкість вітру";
+"detail_wind_direction" = "Напрямок вітру";
+"detail_sunrise" = "Схід сонця";
+"detail_sunset" = "Захід сонця";
+
+/* Errors */
+"error_title" = "Помилка";
+"error_invalid_city" = "Невірна назва міста";
+"error_no_internet" = "Немає з'єднання з інтернетом. Перевірте налаштування мережі.";
+"error_invalid_response" = "Отримано невірну відповідь від сервера";
+"error_decoding" = "Не вдалося прочитати дані про погоду";
+"ok" = "OK";

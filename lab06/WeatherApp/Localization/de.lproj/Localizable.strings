@@ -1,0 +1,31 @@
+/* App */
+"app_name"     = "Wetter";
+"app_subtitle" = "Ihr täglicher Wetterbegleiter";
+
+/* Suchbildschirm */
+"search_placeholder"  = "Stadtname eingeben…";
+"search_button"       = "Suchen";
+"empty_state_message" = "Suchen Sie nach einer Stadt, um die 7-Tage-Wettervorhersage zu sehen.";
+
+/* Schaltflächen / Allgemein */
+"ok_button" = "OK";
+
+/* Fehlermeldungen */
+"error_title"            = "Fehler";
+"error_empty_query"      = "Bitte geben Sie einen Stadtnamen ein (mindestens 1 Zeichen).";
+"error_invalid_url"      = "Ungültige URL. Bitte versuchen Sie es erneut.";
+"error_invalid_response" = "Ungültige Serverantwort empfangen.";
+"error_no_data"          = "Keine Daten vom Server empfangen.";
+"error_decoding"         = "Fehler beim Verarbeiten der Wetterdaten.";
+"error_no_network"       = "Keine Internetverbindung. Bitte überprüfen Sie Ihre Netzwerkeinstellungen.";
+
+/* Tabellenzelle */
+"pressure_label" = "Luftdruck";
+
+/* Detailansicht */
+"detail_feels_like" = "Gefühlte Temperatur";
+"detail_humidity"   = "Luftfeuchtigkeit";
+"detail_wind"       = "Wind";
+"detail_pressure"   = "Luftdruck";
+"detail_sunrise"    = "Sonnenaufgang";
+"detail_sunset"     = "Sonnenuntergang";

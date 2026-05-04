@@ -1,17 +1,15 @@
-//
-//  lab06App.swift
-//  lab06
-//
-//  Created by Danylo Lukianiuk on 04/05/2026.
-//
-
 import SwiftUI
 
 @main
 struct lab06App: App {
+    @StateObject private var viewModel = WeatherViewModel(service: OpenWeatherService())
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack {
+                WeatherSearchView()
+            }
+            .environmentObject(viewModel)
         }
     }
 }
