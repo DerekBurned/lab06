@@ -10,7 +10,7 @@ final class OpenWeatherService: WeatherService {
     func fetchForecast(for city: String, completion: @escaping (Result<[DayForecast], WeatherServiceError>) -> Void) {
         let trimmed = city.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            completion(.failure(.apiError(NSLocalizedString("error_empty_query", comment: ""))))
+            completion(.failure(.apiError(NSLocalizedString("error_invalid_city", comment: ""))))
             return
         }
         // HINT 1: Build your URL with URLComponents
@@ -18,13 +18,29 @@ final class OpenWeatherService: WeatherService {
            components?.queryItems = [
             URLQueryItem(name: "q",     value: trimmed),
             URLQueryItem(name: "APPID", value: apiKey),
-            URLQueryItem(name: "cnt",   value: "56"), 
+            URLQueryItem(name: "cnt",   value: "56"),
             URLQueryItem(name: "units", value: "metric"),
             URLQueryItem(name: "lang", value: Locale.current.language.languageCode?.identifier ?? "en")
            ]
         guard let url = components?.url else {
             completion(.failure(.invalidCity))
         return
+        }
+        URLSession.shared.dataTask(with: url) {
+            data, response, error in
+            
+            if error != nil {
+                completion(.failure(.networkUnavailable))
+            return
+            }
+            guard let httpResponse  = response as? HTTPURLResponse else {
+                completion(.failure(.invalidResponse))
+                return
+            }
+            guard let data = data else {
+                completion(.failure(.decodingError))
+                return
+            }
         }
         
         

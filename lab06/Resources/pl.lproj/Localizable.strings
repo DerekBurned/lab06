@@ -31,5 +31,4 @@
 "error_no_internet" = "Brak połączenia z internetem. Sprawdź ustawienia sieci.";
 "error_invalid_response" = "Otrzymano nieprawidłową odpowiedź z serwera";
 "error_decoding" = "Nie udało się odczytać danych pogodowych";
-"error_empty_query" = ""
 "ok" = "OK";
