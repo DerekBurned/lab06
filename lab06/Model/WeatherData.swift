@@ -1,6 +1,6 @@
 import Foundation
 
-// MARK: - Domain Model (what Views/ViewModels use)
+// MARK: - Domain Model
 
 struct DayForecast: Identifiable {
     let id = UUID()
@@ -18,39 +18,50 @@ struct DayForecast: Identifiable {
     let sunset: Date?
 }
 
-// MARK: - API Response Models (Codable)
-// These map to OpenWeatherMap's "One Call API 3.0" or similar.
-// Adjust fields to match whichever API endpoint you choose.
+// MARK: - API Response Models (OpenWeatherMap 5-day / 3-hour forecast)
 
 struct WeatherAPIResponse: Codable {
-    // TODO: Add fields matching your chosen API response
-    // Example for OpenWeatherMap One Call:
-    //   let lat: Double
-    //   let lon: Double
-    //   let daily: [DailyWeather]
-    //
-    // Example for free 5-day/3h forecast:
-    //   let list: [ForecastItem]
-    //   let city: City
-    //
-    // HINT: If using the free tier (api.openweathermap.org/data/2.5/forecast),
-    //       you get 3-hour intervals for 5 days. Group them by day and pick
-    //       min/max temps per day to build your [DayForecast].
-    //
-    // HINT: If using One Call API 3.0 (api.openweathermap.org/data/3.0/onecall),
-    //       you get daily[] with 8 days directly. Needs a paid plan.
-    //
-    // HINT: Open-Meteo (api.open-meteo.com) is free, no key needed, gives 7 days.
+    let list: [ForecastListItem]
+    let city: ForecastCity
 }
 
-// MARK: - Geocoding Response (to convert city name -> coordinates)
+struct ForecastListItem: Codable {
+    let dt: TimeInterval
+    let main: ForecastMain
+    let weather: [ForecastWeather]
+    let wind: ForecastWind
+}
 
-struct GeocodingResponse: Codable {
-    // TODO: Map from OpenWeatherMap Geocoding API:
-    //   GET http://api.openweathermap.org/geo/1.0/direct?q={city}&limit=1&appid={key}
-    //
-    // Fields: name, lat, lon, country, state
-    //
-    // HINT: You may need geocoding if your weather API requires lat/lon instead of city name.
-    //       The free 5-day forecast accepts ?q=cityName directly, so geocoding is optional there.
+struct ForecastMain: Codable {
+    let temp: Double
+    let tempMin: Double
+    let tempMax: Double
+    let feelsLike: Double
+    let pressure: Int
+    let humidity: Int
+
+    enum CodingKeys: String, CodingKey {
+        case temp
+        case tempMin = "temp_min"
+        case tempMax = "temp_max"
+        case feelsLike = "feels_like"
+        case pressure
+        case humidity
+    }
+}
+
+struct ForecastWeather: Codable {
+    let description: String
+    let icon: String
+}
+
+struct ForecastWind: Codable {
+    let speed: Double
+    let deg: Int
+}
+
+struct ForecastCity: Codable {
+    let name: String
+    let sunrise: TimeInterval
+    let sunset: TimeInterval
 }
