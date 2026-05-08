@@ -1,7 +1,5 @@
 import Foundation
 
-// MARK: - Concrete implementation of WeatherService
-// Uses native URLSession (no external libraries, as required by the lab).
 
 final class OpenWeatherService: WeatherService {
     private let apiKey  = "afd3fcecd5ce4bc7f5607a2f6cd5bf36"
@@ -59,7 +57,6 @@ final class OpenWeatherService: WeatherService {
         }.resume()
     }
 
-    // Group 3-hour intervals by calendar day; pick the slot closest to noon as representative.
     private static func groupByDay(_ response: WeatherAPIResponse) -> [DayForecast] {
         let calendar = Calendar.current
         let sunrise = response.city.sunrise > 0 ? Date(timeIntervalSince1970: response.city.sunrise) : nil
@@ -93,5 +90,6 @@ final class OpenWeatherService: WeatherService {
             )
         }
         .sorted { $0.date < $1.date }
+        .prefix(5).map { $0 } 
     }
 }

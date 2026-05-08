@@ -18,7 +18,6 @@ struct DayForecast: Identifiable {
     let sunset: Date?
 }
 
-// MARK: - API Response Models (OpenWeatherMap 5-day / 3-hour forecast)
 
 struct WeatherAPIResponse: Codable {
     let list: [ForecastListItem]

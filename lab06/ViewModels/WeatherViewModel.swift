@@ -2,7 +2,6 @@ import Foundation
 internal import Combine
 
 // MARK: - WeatherViewModel
-// Same pattern as ContactsViewModel in IOSLAB4 — ObservableObject with @Published state.
 
 final class WeatherViewModel: ObservableObject {
     // MARK: - Published State
@@ -11,7 +10,6 @@ final class WeatherViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var cityName: String?
 
-    // Dependency-injected service (protocol, not concrete type)
     private let service: WeatherService
 
     // MARK: - Init
